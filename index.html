@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suppression de compte – YOOL Education</title>
+<meta name="description" content="Demandez la suppression de votre compte YOOL Education et des données associées." />
+
+<style>
+  :root{
+    --orange:#F2790C;
+    --orange-hover:#DB6D0A;
+    --orange-disabled:#F8C48A;
+    --navy:#1E2A5E;
+    --navy-2:#233072;
+    --text:#1F2430;
+    --grey:#6B7280;
+    --grey-light:#9CA3AF;
+    --field-bg:#EBF0FD;
+    --border:#E5E7EB;
+    --bg:#FFFFFF;
+    --red:#D32F2F;
+    --red-bg:#FDECEA;
+    --red-border:#F5C6C0;
+    --green-bg:#EAF7ED;
+    --green-border:#BFE3C6;
+    --green-text:#1E5F27;
+    --radius-input:10px;
+    --radius-btn:10px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- Header / nav (identité du site) ---------- */
+  header{
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .logo-wrap{ display:flex; align-items:center; }
+  .logo-wrap img{ height:34px; display:block; }
+  .logo-fallback{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-0.5px;
+    display:none;
+  }
+  .logo-fallback .o{ color:var(--orange); }
+  .logo-fallback .b{ color:var(--navy); }
+
+  nav{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  nav a{
+    font-size:15px;
+    color:#4B5563;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  nav a.active{ color:var(--text); font-weight:600; }
+  nav .chev{ font-size:11px; margin-left:4px; color:var(--grey-light); }
+
+  @media (max-width:860px){
+    nav{ display:none; }
+  }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:64px 24px 100px;
+  }
+
+  h1{
+    text-align:center;
+    font-size:38px;
+    font-weight:800;
+    color:var(--navy);
+    margin:0 0 10px;
+    line-height:1.15;
+  }
+
+  .subtitle{
+    text-align:center;
+    color:var(--grey);
+    font-size:16px;
+    line-height:1.5;
+    margin:0 0 36px;
+  }
+
+  /* ---------- Form ---------- */
+  label{
+    display:block;
+    font-size:15px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:8px;
+  }
+
+  .field{ margin-bottom:22px; }
+
+  .input-wrap{ position:relative; }
+
+  input[type="email"], input[type="password"]{
+    width:100%;
+    padding:16px 44px 16px 18px;
+    font-size:15px;
+    border:none;
+    border-radius:var(--radius-input);
+    background:var(--field-bg);
+    color:var(--text);
+    outline:none;
+    transition:box-shadow .15s ease;
+  }
+
+  input[type="email"]:focus, input[type="password"]:focus{
+    box-shadow:0 0 0 2px var(--navy-2);
+  }
+
+  input::placeholder{ color:#8792B3; }
+
+  .toggle-pw{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:4px;
+    color:#8792B3;
+    display:flex;
+  }
+
+  /* ---------- Warning block (step 2) ---------- */
+  .warning{
+    background:#FFF7ED;
+    border:1px solid #FBD9B4;
+    border-radius:var(--radius-input);
+    padding:18px;
+    margin:0 0 22px;
+  }
+  .warning-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    color:#B45309;
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  .warning ul{
+    margin:8px 0 0;
+    padding-left:18px;
+    color:#7C4A03;
+    font-size:14px;
+    line-height:1.65;
+  }
+
+  .confirm-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:4px 0 28px;
+  }
+  .confirm-row input[type="checkbox"]{
+    margin-top:3px;
+    width:19px;
+    height:19px;
+    accent-color:var(--orange);
+    flex-shrink:0;
+  }
+  .confirm-row label{
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+    margin:0;
+  }
+
+  /* ---------- Buttons ---------- */
+  button.btn{
+    width:100%;
+    padding:16px;
+    font-size:16px;
+    font-weight:700;
+    border:none;
+    border-radius:var(--radius-btn);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:background-color .15s ease, opacity .15s ease;
+  }
+
+  .btn-primary{ background:var(--orange); color:#fff; }
+  .btn-primary:hover:not(:disabled){ background:var(--orange-hover); }
+  .btn-primary:disabled{ background:var(--orange-disabled); cursor:not-allowed; }
+
+  .btn-danger{ background:var(--red); color:#fff; }
+  .btn-danger:hover:not(:disabled){ background:#B71C1C; }
+  .btn-danger:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .btn-secondary{
+    background:transparent;
+    color:var(--grey);
+    border:1px solid var(--border);
+  }
+  .btn-secondary:hover:not(:disabled){ background:#FAFAFA; }
+
+  .btn-row{ display:flex; flex-direction:column; gap:12px; }
+
+  .spinner{
+    width:18px; height:18px;
+    border:2.5px solid rgba(255,255,255,.4);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    flex-shrink:0;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Messages ---------- */
+  .msg{
+    display:none;
+    border-radius:var(--radius-input);
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:22px;
+  }
+  .msg.visible{ display:flex; gap:10px; align-items:flex-start; }
+  .msg.error{ background:var(--red-bg); border:1px solid var(--red-border); color:#A32A21; }
+
+  /* ---------- Steps ---------- */
+  #step-confirm, #step-success{ display:none; }
+
+  .step-eyebrow{
+    text-align:center;
+    color:var(--orange);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin:0 0 10px;
+  }
+
+  .success-icon{
+    width:60px; height:60px;
+    border-radius:50%;
+    background:var(--green-bg);
+    border:1px solid var(--green-border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+  }
+  .success-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:800;
+    color:var(--navy);
+    margin:0 0 10px;
+  }
+  .success-text{
+    text-align:center;
+    color:var(--grey);
+    font-size:15px;
+    line-height:1.6;
+    margin:0;
+  }
+
+  .back-link{
+    display:block;
+    text-align:center;
+    margin-top:16px;
+    font-size:14px;
+    color:var(--grey);
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:8px;
+  }
+  .back-link:hover{ color:var(--text); text-decoration:underline; }
+
+  footer{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 24px 48px;
+    color:var(--grey-light);
+    font-size:12.5px;
+    line-height:1.6;
+    text-align:center;
+  }
+  footer a{ color:var(--grey); text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="yool.png" alt="YOOL Education" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';" />
+      <div class="logo-fallback" id="logo-fallback">Y<span class="o">o</span><span class="o">o</span>l</div>
+    </div>
+    <nav>
+      <a href="https://yool.education" class="active">Accueil</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- STEP 1 : login (design du vrai formulaire de connexion) -->
+  <div id="step-login">
+    <h1>Se connecter</h1>
+    <p class="subtitle">Connectez-vous pour demander la suppression de votre compte.</p>
+
+    <div class="msg error" id="error-box-login"><span>⚠️</span><span id="error-text-login"></span></div>
+
+    <div class="field">
+      <label for="email">Adresse Email</label>
+      <div class="input-wrap">
+        <input type="email" id="email" placeholder="Entrez votre email" autocomplete="email" required />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <div class="input-wrap">
+        <input type="password" id="password" placeholder="Entrez votre mot de passe" autocomplete="current-password" required />
+        <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Afficher le mot de passe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-login">Se Connecter!</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 : avertissement + confirmation (uniquement après authentification réussie) -->
+  <div id="step-confirm">
+    <p class="step-eyebrow">Identité vérifiée</p>
+    <h1>Supprimer mon compte</h1>
+    <p class="subtitle">Dernière étape avant la suppression définitive.</p>
+
+    <div class="msg error" id="error-box-delete"><span>⚠️</span><span id="error-text-delete"></span></div>
+
+    <div class="warning">
+      <div class="warning-title">⚠️ Cette action est irréversible</div>
+      <ul>
+        <li>Votre profil, vos cours et votre progression seront définitivement supprimés.</li>
+        <li>Vos évaluations, messages et documents associés seront perdus.</li>
+        <li>Vous ne pourrez pas récupérer ces données après confirmation.</li>
+      </ul>
+    </div>
+
+    <div class="confirm-row">
+      <input type="checkbox" id="confirm-checkbox" />
+      <label for="confirm-checkbox">
+        Je confirme vouloir supprimer définitivement mon compte YOOL Education et j'ai compris que cette action est irréversible.
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-danger" id="btn-delete" disabled>Supprimer définitivement mon compte</button>
+      <button class="btn btn-secondary" id="btn-back">Retour</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 : succès -->
+  <div id="step-success">
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="success-title">Compte supprimé</p>
+    <p class="success-text" id="success-text">Votre compte YOOL Education et vos données associées ont été supprimés avec succès.</p>
+  </div>
+
+</main>
+
+<footer>
+  Besoin d'aide ? Contactez-nous à <a href="mailto:support@yool.education">welcome@yool.education</a>.<br/>
+  YOOL Education — Votre soutien scolaire en distanciel interactif.
+</footer>
+
+<script>
+  // ------------------------------------------------------------------
+  // Configuration — adapte ces URLs si besoin
+  // ------------------------------------------------------------------
+  const BASE_URL = "https://www.yool.education/";
+  const SIGNIN_URL = BASE_URL + "api/signin";
+  const DELETE_URL = BASE_URL + "api/account/delete";
+
+  // ------------------------------------------------------------------
+  // Elements
+  // ------------------------------------------------------------------
+  const stepLogin = document.getElementById("step-login");
+  const stepConfirm = document.getElementById("step-confirm");
+  const stepSuccess = document.getElementById("step-success");
+
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const togglePwBtn = document.getElementById("toggle-pw");
+
+  const btnLogin = document.getElementById("btn-login");
+  const btnDelete = document.getElementById("btn-delete");
+  const btnBack = document.getElementById("btn-back");
+  const checkbox = document.getElementById("confirm-checkbox");
+
+  const errorBoxLogin = document.getElementById("error-box-login");
+  const errorTextLogin = document.getElementById("error-text-login");
+  const errorBoxDelete = document.getElementById("error-box-delete");
+  const errorTextDelete = document.getElementById("error-text-delete");
+  const successText = document.getElementById("success-text");
+
+  // token obtenu après une authentification réussie — jamais utilisé avant ça
+  let authToken = null;
+
+  function showError(box, textEl, msg) {
+    textEl.textContent = msg;
+    box.classList.add("visible");
+  }
+  function hideError(box) {
+    box.classList.remove("visible");
+  }
+
+  function setLoading(btn, loading, label) {
+    btn.disabled = loading;
+    btn.innerHTML = loading ? '<span class="spinner"></span>' : label;
+  }
+
+  function translateError(message) {
+    const map = {
+      "The email has already been taken.": "Cet email est déjà utilisé.",
+      "The email field is required.": "L'email est requis.",
+      "The email must be a valid email address.": "L'email doit être une adresse valide.",
+      "Email & Password does not match with our record.": "L'e-mail ou le mot de passe est incorrect.",
+      "User not found.": "Utilisateur introuvable.",
+      "The password field is required.": "Le mot de passe est requis.",
+      "Incorrect password.": "Mot de passe incorrect.",
+      "Invalid credentials.": "Identifiants invalides.",
+      "These credentials do not match our records.": "Ces identifiants ne correspondent pas à nos données.",
+      "Les informations d'identification sont incorrectes.": "Les informations d'identification sont incorrectes.",
+      "Unauthenticated.": "Non authentifié. Veuillez réessayer.",
+      "Too many login attempts.": "Trop de tentatives de connexion. Réessayez plus tard.",
+    };
+    return map[message] || message;
+  }
+
+  function extractErrorMessage(data) {
+    if (!data) return "Une erreur est survenue.";
+    if (data.errors && typeof data.errors === "object") {
+      const first = Object.values(data.errors)[0];
+      if (Array.isArray(first) && first.length) return translateError(first[0]);
+    }
+    if (data.message) return translateError(data.message);
+    return "Une erreur est survenue.";
+  }
+
+  togglePwBtn.addEventListener("click", () => {
+    passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+  });
+
+  // ------------------------------------------------------------------
+  // STEP 1 : Se connecter → authentification réelle avant de continuer
+  // ------------------------------------------------------------------
+  btnLogin.addEventListener("click", async () => {
+    hideError(errorBoxLogin);
+    authToken = null;
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      showError(errorBoxLogin, errorTextLogin, "Veuillez remplir tous les champs.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError(errorBoxLogin, errorTextLogin, "Veuillez saisir une adresse e-mail valide.");
+      return;
+    }
+
+    setLoading(btnLogin, true);
+
+    try {
+      const res = await fetch(SIGNIN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      // 1) Le serveur doit répondre avec un statut de succès
+      if (!res.ok) {
+        throw new Error(extractErrorMessage(data));
+      }
+
+      // 2) Le serveur doit renvoyer un utilisateur ET un token — sinon on
+      //    refuse de continuer même si le statut HTTP était 200, pour ne
+      //    jamais laisser passer des identifiants invalides.
+      const token = data.token || data.remember_token;
+      const user = data.user;
+
+      if (!token || !user || !user.email) {
+        throw new Error("Identifiants invalides. Veuillez vérifier votre email et votre mot de passe.");
+      }
+
+      if (user.email.toLowerCase() !== email.toLowerCase()) {
+        throw new Error("Identifiants invalides. Veuillez vérifier votre email et votre mot de passe.");
+      }
+
+      // Authentification confirmée → on passe à l'étape de suppression
+      authToken = token;
+      stepLogin.style.display = "none";
+      stepConfirm.style.display = "block";
+
+    } catch (err) {
+      showError(errorBoxLogin, errorTextLogin, err.message || "Email ou mot de passe incorrect.");
+    } finally {
+      setLoading(btnLogin, false, "Se Connecter!");
+    }
+  });
+
+  // ------------------------------------------------------------------
+  // STEP 2 : retour / confirmation
+  // ------------------------------------------------------------------
+  btnBack.addEventListener("click", () => {
+    hideError(errorBoxDelete);
+    authToken = null;
+    checkbox.checked = false;
+    btnDelete.disabled = true;
+    stepConfirm.style.display = "none";
+    stepLogin.style.display = "block";
+  });
+
+  checkbox.addEventListener("change", () => {
+    btnDelete.disabled = !checkbox.checked;
+  });
+
+  // ------------------------------------------------------------------
+  // STEP 2 → suppression (utilise uniquement le token obtenu à l'étape 1)
+  // ------------------------------------------------------------------
+  btnDelete.addEventListener("click", async () => {
+    hideError(errorBoxDelete);
+
+    if (!authToken) {
+      showError(errorBoxDelete, errorTextDelete, "Votre session a expiré, veuillez vous reconnecter.");
+      stepConfirm.style.display = "none";
+      stepLogin.style.display = "block";
+      return;
+    }
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    setLoading(btnDelete, true);
+    btnBack.disabled = true;
+
+    try {
+      const res = await fetch(DELETE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer " + authToken,
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          confirmationChecked: true,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(extractErrorMessage(data));
+      }
+
+      successText.textContent = data.message || "Votre compte a été supprimé avec succès.";
+      stepConfirm.style.display = "none";
+      stepSuccess.style.display = "block";
+
+    } catch (err) {
+      showError(errorBoxDelete, errorTextDelete, err.message || "Une erreur est survenue. Veuillez réessayer.");
+    } finally {
+      setLoading(btnDelete, false, "Supprimer définitivement mon compte");
+      btnBack.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
